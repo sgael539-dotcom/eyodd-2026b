@@ -66,22 +66,36 @@ class SinglyLinkedList:
             self.size += 1
             return
         # Si llegamos a una posicion in termedi
-        # 📶 TODO pendiente de terminar📶
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
+
+
 
 # 1 Creo funcion principal 
 def main():
     # Creando una instancia de una lista enlazada
     my_list = SinglyLinkedList()
     # Agregar elementos a la lista 
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
+    my_list.append("Strong bread flour")
+    my_list.append(" Fresh baker's yeast")
+    my_list.append(" Sugar")
+    my_list.append(" Eggs")
 
-    # Recorrer la lista
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
-    print()
+    # Imprimiendo la lista
+    my_list.print_list()
+
+    print("\n--- Insertando dato intermedio ---")
+    
+    my_list.append_at_location("Salt", 2)
+
+    my_list.print_list()
 
 # evaluo el valor de __name__
 if __name__ == "__main__":
